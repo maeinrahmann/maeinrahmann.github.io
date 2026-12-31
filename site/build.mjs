@@ -11,7 +11,7 @@ if(!canonical) throw new Error('Missing valid canonical URL');
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(path.join(root,'assets'),path.join(output,'assets'),{recursive:true});
-await writeFile(path.join(output,'index.html'),renderPortfolio(data));
+await writeFile(path.join(output,'index.html'),renderPortfolio(data,{revision:process.env.GITHUB_SHA}));
 await writeFile(path.join(output,'.nojekyll'),'');
 await writeFile(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',canonical)+'\n');
 await writeFile(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+canonical.replaceAll('&','&amp;')+'</loc></url></urlset>\n');

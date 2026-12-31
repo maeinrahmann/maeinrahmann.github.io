@@ -1,6 +1,6 @@
 # Maein Rahman — Portfolio
 
-Refined V4 portfolio for Mohammad Maein Rahman. This is the public website (Stage 1 of the project brief). It is a static site with no runtime dependencies or backend requirement.
+Refined V4 portfolio for Mohammad Maein Rahman. This repository contains the public website and private Portfolio Studio. It is a static site with no runtime dependencies or backend requirement.
 
 ## Architecture
 
@@ -12,7 +12,7 @@ Refined V4 portfolio for Mohammad Maein Rahman. This is the public website (Stag
 - `.github/workflows/pages.yml`: builds and deploys `dist/` to GitHub Pages from `main`.
 - `tests/`: renderer, visibility, escaping and URL checks.
 
-There is no private dashboard or GitHub OAuth implementation in this stage. The `/?edit` route reports that Portfolio Studio is not connected yet. It redirects directly to the verified HTTPS dashboard origin when `site.adminUrl` is configured and published.
+The private Studio is implemented separately below. Until its production configuration is completed and the origin published, `/?edit` reports that Studio is not yet connected.
 
 ## Local preview
 
@@ -44,7 +44,49 @@ The contact/request-a-call actions launch the visitor's email client; no automat
 ## Roadmap and pending setup
 
 - Stage 1: content approved; source repository authorized; enable Pages and verify production on desktop and mobile.
-- Stage 2: add a Vercel-hosted owner-only Portfolio Studio in the same repository. Use server-side GitHub OAuth with state and PKCE, numeric owner allowlist (confirmed GitHub owner ID: 178643448), protected sessions, CSRF defense, scoped publishing and stale-revision checks. Never store tokens, private drafts or secrets in this public repository. Configure OAuth and Vercel through the owner's accounts and test before setting `site.adminUrl`.
+- Stage 2: owner-only Portfolio Studio implemented in the same repository; deploy and configure Vercel and OAuth. Use server-side GitHub OAuth with state and PKCE, numeric owner allowlist (confirmed GitHub owner ID: 178643448), protected sessions, CSRF defense, scoped publishing and stale-revision checks. Never store tokens, private drafts or secrets in this public repository. Configure OAuth and Vercel through the owner's accounts and test before setting `site.adminUrl`.
 - Stage 3: verify search indexing and connect optional Google Search Console only after authorization.
 
 The public site remains independent of the future Vercel dashboard.
+
+## Portfolio Studio (Phase 2)
+
+The private Vercel application lives in this same repository. It does not depend on a second database; GitHub remains the source of truth. The public GitHub Pages workflow still builds only `dist/`. Never deploy the public build as the Studio.
+
+### Vercel deployment
+
+1. In your own Vercel account, import `maeinrahmann/maeinrahmann.github.io` as a **new project** (e.g. `maein-portfolio-studio`).
+2. Select **Other** / no framework and leave Root Directory at the repository root (the default). The committed `vercel.json` separates the private server entry point from the public GitHub Pages build and sets the build command and output directory. Use Node.js 22.
+3. Deploy once and record the actual production HTTPS origin, for example `https://your-studio.vercel.app` (do not guess it). The page intentionally returns a configuration-required state until all secrets are set.
+4. On GitHub, go to Settings → Developer settings → OAuth Apps → New OAuth App. Set its homepage to that origin and Authorization callback URL to that origin plus `/api/auth/callback/github`. Register the app, then generate a client secret.
+5. In Vercel, open the project → Settings → Environment Variables. Set the following in **Production only** (and secure/sensitive wherever supported):
+
+   | Name | Value |
+   |---|---|
+   | `AUTH_GITHUB_ID` | GitHub OAuth app client ID |
+   | `AUTH_GITHUB_SECRET` | GitHub OAuth app client secret |
+   | `AUTH_SECRET` | A unique cryptographically random value, at least 43 characters |
+   | `APP_ORIGIN` | Exact production HTTPS origin, no trailing slash or path |
+
+   Generate a local 32-byte secret using `openssl rand -hex 32` (or PowerShell: `[Convert]::ToHexString([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLower()`, with PowerShell 7). Copy it straight into Vercel. **Never send real credentials through chat, commit them, put them in public HTML, or include them in a screenshot.**
+6. Redeploy production. Open the actual production URL and sign in with GitHub. The OAuth flow verifies the signed-in numeric owner ID and repository push permission. Only this owner can access the protected studio and APIs.
+7. Review the existing portfolio draft and confirm the first **Publish Changes**. The server writes the actual configured Studio origin into the public content, enabling `/?edit` to redirect directly to the dashboard. Check the deployment status and verify the public website and owner-only sign-in. Do not claim login and publishing have been tested until a real authenticated production test succeeds.
+
+### Editor and publishing
+
+- Profile: name, brand, logo, avatar, portrait, role, headline, introduction, location, education, focus areas, CV, visibility.
+- Sections and Projects: editable headings, navigation labels and anchors, visibility, order, layout, description, tags, biography and entry title/date/text/image/links. Create, duplicate, remove and reorder sections and entries.
+- Buttons and Navigation: editable button labels, destinations (custom URL, email, call, CV, first visible work section), style, icons and visibility; header, hero, footer, navigation, brand and contact dock.
+- Contact and Links: email, request-a-call text, contact copy, social links and footer display.
+- Site Settings: title, description, favicon, sharing image and copyright. Canonical/Studio origin are fixed server-side deployment settings; editable content cannot inject arbitrary scripts or HTML.
+- Drafts and Backup: local autosave, checkpoint, JSON import/export, clear/reload, staged assets, stale-version protection. Drafts are local to this browser and not committed until publication. Backups may contain unpublished data; store privately.
+- Preview: desktop/mobile draft rendering using the same public-site renderer, sandboxed from session data. Preview changes are never pushed to GitHub.
+- Uploads: optimize JPEG/PNG/WebP images locally; stage WebP or PDF uploads under unique public file paths; 1.2 MB individual and 1.8 MB total limits, up to eight staged files. File types and size are checked; uploaded PDFs are not malware scanned. Only upload your own intended public content. Removing an asset reference does not delete the committed file or remove its Git history. Removing unused staged assets does not delete public files.
+- Publishing: confirm before making public, compare loaded revision against the latest branch head, validate fields/assets, then commit only content and referenced staged assets in one Git commit. The workflow publishes the public site. Deployment status separates the confirmed commit, workflow success and verified public HTML revision. If a request fails or times out, reload/review before retrying.
+- Analytics: intentionally disconnected; no fake metrics or visitor tracking.
+
+The OAuth application uses GitHub OAuth authorization-code flow with state and S256 PKCE, server-verified numeric owner identity, encrypted 4-hour HttpOnly secure session cookies, strict same-origin/CSRF checks, no caching and an explicit repository/branch/path allowlist. The OAuth `public_repo` scope is broader than this single repository; use a repository-scoped GitHub App if stricter grant-level isolation is required. The implementation only calls the specified repository. Sign-out clears the session cookie; revoke the OAuth app in GitHub if its authorization should be removed entirely.
+
+### Tests
+
+`npm test` runs renderer and security/HTTP-handler tests, including authorization gates, state/PKCE, rejected wrong-owner identity, session expiry, invalid origins and payloads, and stale-commit handling. `npm run build` builds the public site. `npm run build:studio` prepares the Vercel static output. Unit/integration tests use mocked GitHub requests; real Vercel deployment, OAuth and production publishing must be tested during setup.

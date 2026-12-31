@@ -1,0 +1,19 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "framework":null,
+  "buildCommand":"node admin-backend/build.mjs",
+  "outputDirectory":"studio-output",
+  "functions":{"api/studio.mjs":{"includeFiles":"{site/**,admin-backend/private/**}","maxDuration":60}},
+  "rewrites":[
+    {"source":"/","destination":"/api/studio?route=home"},
+    {"source":"/api/auth/login","destination":"/api/studio?route=login"},
+    {"source":"/api/auth/callback/github","destination":"/api/studio?route=callback"},
+    {"source":"/api/content","destination":"/api/studio?route=content"},
+    {"source":"/api/preview","destination":"/api/studio?route=preview"},
+    {"source":"/api/publish","destination":"/api/studio?route=publish"},
+    {"source":"/api/status","destination":"/api/studio?route=status"},
+    {"source":"/api/logout","destination":"/api/studio?route=logout"},
+    {"source":"/studio.css","destination":"/api/studio?route=css"},
+    {"source":"/studio.js","destination":"/api/studio?route=js"}
+  ]
+}
