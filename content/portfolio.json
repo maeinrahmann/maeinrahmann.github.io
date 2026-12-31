@@ -4,15 +4,20 @@
     "title": "Maein Rahman — Business & Operations",
     "description": "Mohammad Maein Rahman — business professional working across logistics, client relationships and everyday operations in Bangladesh.",
     "canonicalUrl": "https://maeinrahmann.github.io/",
-    "adminUrl": "",
-    "copyright": "© 2026 Mohammad Maein Rahman"
+    "adminUrl": "https://maeinrahman.vercel.app",
+    "copyright": "© 2026 Mohammad Maein Rahman",
+    "favicon": "assets/favicon.svg",
+    "socialImage": "assets/portrait.webp"
   },
   "profile": {
-    "name": "Mohammad Maein Rahman",
+    "name": "Mohammad Maein",
     "shortName": "Maein Rahman",
     "brand": "maein",
     "role": "Executive · Operations & Services",
-    "headline": ["Making business", "move forward."],
+    "headline": [
+      "Making business",
+      "move forward."
+    ],
     "introduction": "I'm Mohammad Maein Rahman, a business professional working across logistics, client relationships and everyday operations.",
     "location": "Dhaka, Bangladesh",
     "educationSummary": "BBA student",
@@ -27,60 +32,276 @@
     "heroCopyAlignment": "left",
     "avatar": "assets/avatar.webp",
     "resumeUrl": "",
-    "focusAreas": ["Logistics & Operations", "Client Relations", "Sales & Service", "Digital Marketing", "Business Administration"]
+    "focusAreas": [
+      "Logistics & Operations",
+      "Client Relations",
+      "Sales & Service",
+      "Digital Marketing",
+      "Business Administration"
+    ],
+    "portraitAlt": "Portrait of Mohammad Maein Rahman",
+    "avatarAlt": "",
+    "brandImage": "",
+    "showHero": true,
+    "showRole": true,
+    "showIdentity": true,
+    "showFocusAreas": true
   },
   "sections": [
     {
-      "id":"experience","type":"experience","navLabel":"Experience","label":"Professional experience","heading":"Work that keeps things moving.","visible":true,
-      "entries":[
-        {"title":"Executive — Operations & Services","subtitle":"INTASL · Present","description":"Local agent of MOL Consolidation Service. Supporting sea and air shipments, invoices, client communication and operational systems.","art":"shipping","visible":true},
-        {"title":"Social Media Manager","subtitle":"2024 · Freelance","description":"Planning and managing social content to support brand visibility, audience engagement and customer relationships.","art":"social","visible":true},
-        {"title":"Sales Executive & Cashier","subtitle":"2023–2024 · Retail","description":"Aarong and Fabrilife. Assisted customers, supported sales targets, cashier duties and front desk operations.","art":"retail","visible":true},
-        {"title":"Reliable work. Real relationships.","subtitle":"My approach","description":"Teamwork, adaptability and attention to detail.","art":"approach","visible":true}
+      "id": "experience",
+      "type": "experience",
+      "navLabel": "Experience",
+      "label": "Professional experience",
+      "heading": "Work that keeps things moving.",
+      "visible": true,
+      "entries": [
+        {
+          "title": "Executive — Operations & Services",
+          "subtitle": "INTASL · Present",
+          "description": "Local agent of MOL Consolidation Service. Supporting sea and air shipments, invoices, client communication and operational systems.",
+          "art": "shipping",
+          "visible": true
+        },
+        {
+          "title": "Social Media Manager",
+          "subtitle": "2024 · Freelance",
+          "description": "Planning and managing social content to support brand visibility, audience engagement and customer relationships.",
+          "art": "social",
+          "visible": true
+        },
+        {
+          "title": "Sales Executive & Cashier",
+          "subtitle": "2023–2024 · Retail",
+          "description": "Aarong and Fabrilife. Assisted customers, supported sales targets, cashier duties and front desk operations.",
+          "art": "retail",
+          "visible": true
+        },
+        {
+          "title": "Reliable work. Real relationships.",
+          "subtitle": "My approach",
+          "description": "Teamwork, adaptability and attention to detail.",
+          "art": "approach",
+          "visible": true
+        }
       ]
     },
     {
-      "id":"skills","type":"skills","navLabel":"Expertise","label":"Expertise","heading":"Built around people.\nDriven by process.","visible":true,
-      "description":"Practical skills across business operations, customer service and digital communication.",
-      "tags":["Sea & air logistics","Invoicing","Operational systems","Teamwork","Problem-solving","Sales","Management","Digital marketing","ChatGPT","Claude"],
-      "entries":[
-        {"title":"Shipping & logistics","description":"Sea and air shipment support, operational systems and invoice preparation.","visible":true},
-        {"title":"Client communication","description":"Working with local and overseas clients and coordinating with teams to resolve issues.","visible":true},
-        {"title":"Sales & digital marketing","description":"Customer assistance, cashier operations, social media content and audience engagement.","visible":true},
-        {"title":"AI-assisted productivity","description":"Using ChatGPT and Claude for business correspondence, document refinement and research.","visible":true}
+      "id": "skills",
+      "type": "skills",
+      "navLabel": "Expertise",
+      "label": "Expertise",
+      "heading": "Built around people.\nDriven by process.",
+      "visible": true,
+      "description": "Practical skills across business operations, customer service and digital communication.",
+      "tags": [
+        "Sea & air logistics",
+        "Invoicing",
+        "Operational systems",
+        "Teamwork",
+        "Problem-solving",
+        "Sales",
+        "Management",
+        "Digital marketing",
+        "ChatGPT",
+        "Claude"
+      ],
+      "entries": [
+        {
+          "title": "Shipping & logistics",
+          "description": "Sea and air shipment support, operational systems and invoice preparation.",
+          "visible": true
+        },
+        {
+          "title": "Client communication",
+          "description": "Working with local and overseas clients and coordinating with teams to resolve issues.",
+          "visible": true
+        },
+        {
+          "title": "Sales & digital marketing",
+          "description": "Customer assistance, cashier operations, social media content and audience engagement.",
+          "visible": true
+        },
+        {
+          "title": "AI-assisted productivity",
+          "description": "Using ChatGPT and Claude for business correspondence, document refinement and research.",
+          "visible": true
+        }
       ]
     },
     {
-      "id":"about","type":"about","navLabel":"About","label":"My journey","heading":"A little about me.","visible":true,
-      "bioHeading":"Business-minded. Always learning.",
-      "paragraphs":[
+      "id": "about",
+      "type": "about",
+      "navLabel": "About",
+      "label": "My journey",
+      "heading": "A little about me.",
+      "visible": true,
+      "bioHeading": "Business-minded. Always learning.",
+      "paragraphs": [
         "My experience spans shipping and logistics, sales, customer service and social media management. I enjoy building customer relationships and supporting teams in their daily work.",
         "I value adaptability, attention to detail and practical problem-solving. Alongside my professional work, I am pursuing a Bachelor of Business Administration."
       ],
-      "entries":[
-        {"title":"INTASL","subtitle":"Executive · Present","visible":true},
-        {"title":"Freelance","subtitle":"Social Media Manager · 2024","visible":true},
-        {"title":"Aarong / Fabrilife","subtitle":"Sales & Cashier · 2023–2024","visible":true}
+      "entries": [
+        {
+          "title": "INTASL",
+          "subtitle": "Executive · Present",
+          "visible": true
+        },
+        {
+          "title": "Freelance",
+          "subtitle": "Social Media Manager · 2024",
+          "visible": true
+        },
+        {
+          "title": "Aarong / Fabrilife",
+          "subtitle": "Sales & Cashier · 2023–2024",
+          "visible": true
+        }
       ]
     },
     {
-      "id":"education","type":"cards","navLabel":"Education","label":"Education","heading":"Never stop learning.","visible":true,
-      "tags":["Bangla","English"],
-      "entries":[
-        {"title":"East Delta University","subtitle":"2023 — Present","description":"Bachelor of Business Administration (BBA)","visible":true},
-        {"title":"BAF Shaheen College","subtitle":"2019 — 2021","description":"HSC — Science (English Version)","visible":true}
+      "id": "education",
+      "type": "cards",
+      "navLabel": "Education",
+      "label": "Education",
+      "heading": "Never stop learning.",
+      "visible": true,
+      "tags": [
+        "Bangla",
+        "English"
+      ],
+      "entries": [
+        {
+          "title": "East Delta University",
+          "subtitle": "2023 — Present",
+          "description": "Bachelor of Business Administration (BBA)",
+          "visible": true
+        },
+        {
+          "title": "BAF Shaheen College",
+          "subtitle": "2019 — 2021",
+          "description": "HSC — Science (English Version)",
+          "visible": true
+        }
       ]
     }
   ],
   "contact": {
-    "label":"Get in touch",
-    "heading":"Let's connect.",
-    "subheading":"Move forward together.",
-    "description":"Connect with me for professional conversations and opportunities.",
-    "email":"themaein.rahman@gmail.com",
-    "links":[
-      {"label":"LinkedIn","url":"https://www.linkedin.com/in/maeinrahman/","visible":true},
-      {"label":"GitHub","url":"https://github.com/maeinrahmann","visible":true}
-    ]
+    "label": "Get in touch",
+    "heading": "Let's connect.",
+    "subheading": "Move forward together.",
+    "description": "Connect with me for professional conversations and opportunities.",
+    "email": "themaein.rahman@gmail.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/maeinrahman/",
+        "visible": true
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/maeinrahmann",
+        "visible": true
+      }
+    ],
+    "showEmail": true,
+    "visible": true,
+    "aboutLink": "LinkedIn",
+    "callSubject": "Call request",
+    "callBody": "Hi Maein, I would like to arrange a call."
+  },
+  "ui": {
+    "skipLabel": "Skip to content",
+    "showNavigation": true,
+    "brandUrl": "#home",
+    "brandAccent": ".",
+    "navigationLabel": "Main navigation",
+    "menuOpenLabel": "Open navigation",
+    "menuCloseLabel": "Close navigation",
+    "navContact": {
+      "label": "Contact",
+      "url": "#contact",
+      "mode": "link",
+      "visible": true
+    },
+    "navButton": {
+      "label": "Let’s connect",
+      "url": "#contact",
+      "mode": "link",
+      "style": "solid",
+      "icon": "arrow",
+      "visible": true
+    },
+    "heroActions": [
+      {
+        "label": "Get in touch",
+        "url": "#contact",
+        "mode": "link",
+        "style": "solid",
+        "icon": "arrow",
+        "visible": true
+      },
+      {
+        "label": "Explore my work",
+        "url": "",
+        "mode": "section",
+        "style": "outline",
+        "icon": "down",
+        "visible": true
+      },
+      {
+        "label": "View CV",
+        "url": "",
+        "mode": "resume",
+        "style": "outline",
+        "icon": "arrow",
+        "visible": true
+      }
+    ],
+    "footerEmail": {
+      "label": "Email me",
+      "url": "",
+      "mode": "email",
+      "style": "solid",
+      "icon": "arrow",
+      "visible": true
+    },
+    "backTop": {
+      "label": "Back to top",
+      "url": "#home",
+      "mode": "link",
+      "icon": "up",
+      "visible": true
+    },
+    "dock": {
+      "visible": true,
+      "title": "Speak to me",
+      "subtitle": "Email or request a call",
+      "ariaLabel": "Quick contact",
+      "actions": [
+        {
+          "label": "Contact",
+          "ariaLabel": "Contact by email",
+          "url": "",
+          "mode": "email",
+          "style": "primary",
+          "icon": "email",
+          "visible": true
+        },
+        {
+          "label": "Request a call",
+          "ariaLabel": "Request a call by email",
+          "url": "",
+          "mode": "call",
+          "style": "outline",
+          "icon": "calendar",
+          "visible": true
+        }
+      ]
+    },
+    "detailLinkLabel": "View details",
+    "detailLinkIcon": "arrow",
+    "projectLinkIcon": "arrow",
+    "projectLinkLabel": "GitHub"
   }
 }
