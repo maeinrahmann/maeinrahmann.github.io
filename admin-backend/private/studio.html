@@ -8,7 +8,7 @@
 <header class="topbar">
   <a class="identity" href="/"><span class="logo">m<span>.</span></span><span>Portfolio Studio<small>Private workspace</small></span></a>
   <div class="status-wrap"><span class="status-dot"></span><span id="status" role="status" aria-live="polite">Loading portfolio…</span></div>
-  <div class="top-actions"><a class="secondary live" href="https://maeinrahmann.github.io/" target="_blank" rel="noopener">View live site ↗</a><button id="previewOpen" class="secondary">Preview</button><button id="publish" class="primary" disabled>Publish changes</button><button id="signout" class="quiet">Sign out</button></div>
+  <div class="top-actions"><a class="secondary live" href="https://maeinrahmann.github.io/" target="_blank" rel="noopener">View live site</a><button id="previewOpen" class="secondary" aria-controls="previewPane">Preview website</button><button id="publish" class="primary" disabled>Publish changes</button><button id="signout" class="quiet">Sign out</button></div>
 </header>
 <div class="workspace">
   <aside class="sidebar">
@@ -22,8 +22,8 @@
     <section id="fields"><p class="loading">Fetching your content…</p></section>
   </main>
   <aside class="preview" id="previewPane">
-    <div class="preview-top"><div><strong>Live preview</strong><small id="previewStatus">Unpublished draft</small></div><button id="closePreview" class="quiet close-preview" aria-label="Close preview">Close</button></div>
-    <div class="preview-toolbar"><div class="toggle"><button id="desktopView" class="selected" aria-pressed="true">Desktop</button><button id="mobileView" aria-pressed="false">Mobile</button></div><button class="quiet" id="refreshPreview">Refresh ↻</button></div>
+    <div class="preview-top"><div><strong>Website preview</strong><small id="previewStatus">Unpublished draft</small></div><button id="closePreview" class="quiet close-preview" aria-label="Close preview">Close</button></div>
+    <div class="preview-toolbar"><div class="toggle"><button id="desktopView" class="selected" aria-pressed="true">Desktop</button><button id="mobileView" aria-pressed="false">Mobile</button></div><button class="quiet" id="refreshPreview">Refresh</button></div>
     <div class="frame-wrap" id="frameWrap"><iframe id="frame" title="Portfolio draft preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
     <div class="preview-footer"><span class="orange-dot"></span> Preview changes do not publish your website.</div>
   </aside>
