@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderPortfolio, safeUrl } from '../site/render.mjs';
 
-const base=JSON.parse(readFileSync(new URL('../content/portfolio.json',import.meta.url),'utf8'));
+// Fixed test fixture, independent of editable production content.
+const base=JSON.parse(readFileSync(new URL('./fixtures/portfolio.json',import.meta.url),'utf8'));
 const example=structuredClone(base);
 example.sections=[{id:'experience',type:'cards',navLabel:'Experience',label:'Work',heading:'Example section',entries:[{title:'Example entry',description:'Example content',visible:true}]}];
 example.contact.email='sample@example.com';

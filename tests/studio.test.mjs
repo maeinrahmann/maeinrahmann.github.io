@@ -10,7 +10,8 @@ import handler from '../admin-backend/handler.mjs';
 const origin='https://studio.example.com';
 const fakeEnv={AUTH_GITHUB_ID:'unit-client',AUTH_GITHUB_SECRET:'unit-secret-not-real',AUTH_SECRET:random(),APP_ORIGIN:origin};
 const cfg=configuration(fakeEnv);
-const base=JSON.parse(readFileSync(new URL('../content/portfolio.json',import.meta.url),'utf8'));
+// Fixed test fixture: published profiles are editable and must never be treated as test baselines.
+const base=JSON.parse(readFileSync(new URL('./fixtures/portfolio.json',import.meta.url),'utf8'));
 const sha='a'.repeat(40),next='b'.repeat(40);
 const session={uid:OWNER_ID,login:'owner',token:'unit-test-token',csrf:random(),exp:Date.now()+60000};
 const sign=(x=session)=>SESSION_COOKIE+'='+seal(x,cfg,'session');
@@ -121,7 +122,7 @@ test('hero layout and Lucide icon settings validate and render through the share
  const initial=renderPortfolio(d);
  assert.match(initial,/<header class="hero position-right align-left"/);
  assert.match(initial,/<img class="hero-portrait shape-circle" src="assets\/portrait.webp"/);
- assert.match(initial,/<div class="hero-profile-caption"><strong>Mohammad Maein Rahman<\/strong>/);
+ assert.match(initial,/<div class="hero-profile-caption"><strong>Example Person<\/strong>/);
  assert.match(initial,/<svg class="arrow icon-arrow"/);
  assert.match(initial,/<svg class="arrow icon-down"/);
  assert.match(initial,/<svg class="arrow icon-up"/);
@@ -140,4 +141,14 @@ test('hero layout and Lucide icon settings validate and render through the share
  assert.doesNotMatch(renderPortfolio(validatePortfolio(d,origin)),/<header class="hero/);
  d.profile.heroPortraitSize='9999';
  assert.throws(()=>validatePortfolio(d,origin),/not a supported option/);
+});
+
+// Production content should pass schema/render validation without requiring any particular
+// name, section, layout, button label, or visibility setting.
+test('current portfolio content passes schema validation and renders',()=>{
+ const current=JSON.parse(readFileSync(new URL('../content/portfolio.json',import.meta.url),'utf8'));
+ const data=validatePortfolio(current,origin);
+ const html=renderPortfolio(data,{revision:sha});
+ assert.match(html,/<!doctype html>/i);
+ assert.ok(html.includes('name="portfolio-revision" content="'+sha+'"'));
 });

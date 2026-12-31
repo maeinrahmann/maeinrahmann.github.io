@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "title": "Example Portfolio",
+    "description": "Sample portfolio used only for tests.",
+    "canonicalUrl": "https://portfolio.example.org/",
+    "adminUrl": "",
+    "copyright": "Example copyright"
+  },
+  "profile": {
+    "name": "Example Person",
+    "shortName": "Example",
+    "brand": "example",
+    "role": "Example role",
+    "headline": [
+      "Example headline",
+      "Example subtitle."
+    ],
+    "introduction": "Sample introduction.",
+    "location": "Example City",
+    "educationSummary": "Example education",
+    "portrait": "assets/portrait.webp",
+    "avatar": "assets/avatar.webp",
+    "resumeUrl": "",
+    "focusAreas": [
+      "Example skill"
+    ]
+  },
+  "sections": [
+    {
+      "id": "experience",
+      "type": "experience",
+      "navLabel": "Experience",
+      "label": "Work",
+      "heading": "Example work",
+      "visible": true,
+      "entries": [
+        {
+          "title": "Example role",
+          "subtitle": "Example year",
+          "description": "Example description",
+          "art": "shipping",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "navLabel": "Skills",
+      "label": "Expertise",
+      "heading": "Example skills",
+      "visible": true,
+      "description": "Example skills",
+      "tags": [
+        "Example tag"
+      ],
+      "entries": [
+        {
+          "title": "Example skill",
+          "description": "Example description",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "navLabel": "About",
+      "label": "About",
+      "heading": "About example",
+      "visible": true,
+      "bioHeading": "Example bio",
+      "paragraphs": [
+        "Example paragraph."
+      ],
+      "entries": [
+        {
+          "title": "Example role",
+          "subtitle": "Example year",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "type": "cards",
+      "navLabel": "Education",
+      "label": "Education",
+      "heading": "Example education",
+      "visible": true,
+      "tags": [],
+      "entries": [
+        {
+          "title": "Example school",
+          "subtitle": "Example year",
+          "description": "Example qualification",
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "label": "Contact",
+    "heading": "Get in touch",
+    "subheading": "Example",
+    "description": "Example contact.",
+    "email": "sample@example.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://example.com/profile",
+        "visible": true
+      }
+    ]
+  }
+}
