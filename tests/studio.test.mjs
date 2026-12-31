@@ -113,3 +113,31 @@ test('publishing performs one fast-forward commit and only writes referenced app
   assert.equal(requests.filter(r=>r.url.endsWith('/git/blobs')).length,2);
  }finally{global.fetch=orig;}
 });
+
+test('hero layout and Lucide icon settings validate and render through the shared dashboard schema',()=>{
+ const d=validatePortfolio(base,origin);
+ assert.equal(d.profile.heroPortraitSize,'360');
+ assert.equal(d.profile.heroPortraitPosition,'right');
+ const initial=renderPortfolio(d);
+ assert.match(initial,/<header class="hero position-right align-left"/);
+ assert.match(initial,/<img class="hero-portrait shape-circle" src="assets\/portrait.webp"/);
+ assert.match(initial,/<div class="hero-profile-caption"><strong>Mohammad Maein Rahman<\/strong>/);
+ assert.match(initial,/<svg class="arrow icon-arrow"/);
+ assert.match(initial,/<svg class="arrow icon-down"/);
+ assert.match(initial,/<svg class="arrow icon-up"/);
+ assert.doesNotMatch(initial,/[↗↑↓→←]/);
+ Object.assign(d.profile,{heroPortraitPosition:'left',heroPortraitShape:'rounded',heroPortraitSize:'320',heroPortraitCrop:'55',heroCopyAlignment:'center',heroPortrait:'assets/avatar.webp',heroPortraitAlt:'Alternative photo',showIdentity:false,showRole:false});
+ d.ui.heroActions[0].label='Custom CTA';d.ui.heroActions[0].icon='right';d.contact.links[0].icon='none';
+ const edited=renderPortfolio(validatePortfolio(d,origin));
+ assert.match(edited,/hero position-left align-center/);
+ assert.match(edited,/--portrait-size:320px;--portrait-crop:55%/);
+ assert.match(edited,/hero-portrait shape-rounded" src="assets\/avatar.webp" alt="Alternative photo"/);
+ assert.match(edited,/Custom CTA <svg class="arrow icon-right"/);
+ assert.doesNotMatch(edited,/<div class="hero-profile-caption">|<div class="pill">/);
+ d.profile.showHeroPortrait=false;
+ assert.match(renderPortfolio(validatePortfolio(d,origin)),/without-profile/);
+ d.profile.showHero=false;
+ assert.doesNotMatch(renderPortfolio(validatePortfolio(d,origin)),/<header class="hero/);
+ d.profile.heroPortraitSize='9999';
+ assert.throws(()=>validatePortfolio(d,origin),/not a supported option/);
+});

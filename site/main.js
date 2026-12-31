@@ -24,6 +24,6 @@
     const note = document.createElement('div');
     note.className='admin-notice';note.setAttribute('role','status');
     note.textContent='Portfolio Studio is not connected yet. The public site is still available. Return after the private dashboard is configured.';
-    (document.querySelector('.hero')||document.querySelector('main')).prepend(note);
+    document.querySelector('main')?.prepend(note);
   }
 })();

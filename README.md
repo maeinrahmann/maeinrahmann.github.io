@@ -74,9 +74,9 @@ The private Vercel application lives in this same repository. It does not depend
 
 ### Editor and publishing
 
-- Profile: name, brand, logo, avatar, portrait, role, headline, introduction, location, education, focus areas, CV, visibility.
+- Profile: name, brand, logo, portrait, role, headline, introduction, location, education, focus areas, CV, visibility. The large hero portrait has its own optional image override, alternative text, visibility, circular/rounded/square shape, 180–440px maximum size, vertical crop, left/right placement and text alignment. The old tiny avatar is retained in the data for compatibility but is not displayed in the new hero.
 - Sections and Projects: editable headings, navigation labels and anchors, visibility, order, layout, description, tags, biography and entry title/date/text/image/links. Create, duplicate, remove and reorder sections and entries.
-- Buttons and Navigation: editable button labels, destinations (custom URL, email, call, CV, first visible work section), style, icons and visibility; header, hero, footer, navigation, brand and contact dock.
+- Buttons and Navigation: editable button labels, destinations (custom URL, email, call, CV, first visible work section), style, inline [Lucide](https://lucide.dev/) SVG arrow direction/icons and visibility; header, hero, footer, navigation, brand and contact dock.
 - Contact and Links: email, request-a-call text, contact copy, social links and footer display.
 - Site Settings: title, description, favicon, sharing image and copyright. Canonical/Studio origin are fixed server-side deployment settings; editable content cannot inject arbitrary scripts or HTML.
 - Drafts and Backup: local autosave, checkpoint, JSON import/export, clear/reload, staged assets, stale-version protection. Drafts are local to this browser and not committed until publication. Backups may contain unpublished data; store privately.

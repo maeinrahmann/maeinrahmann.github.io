@@ -6,6 +6,10 @@ export function upgradePortfolio(input){
   p.avatarAlt ??= '';
   p.brandImage ??= '';
   p.showHero ??= true; p.showRole ??= true; p.showIdentity ??= true; p.showFocusAreas ??= true;
+  p.showHeroPortrait ??= true;
+  p.heroPortrait ??= ''; p.heroPortraitAlt ??= '';
+  p.heroPortraitShape ??= 'circle'; p.heroPortraitSize ??= '360';
+  p.heroPortraitPosition ??= 'right'; p.heroPortraitCrop ??= '30'; p.heroCopyAlignment ??= 'left';
   s.favicon ??= 'assets/favicon.svg';
   s.socialImage ??= p.portrait||'';
   c.showEmail ??= true;
@@ -24,12 +28,15 @@ export function upgradePortfolio(input){
     {label:'View CV',url:'',mode:'resume',style:'outline',icon:'arrow',visible:true}
   ];
   u.footerEmail ??= {label:'Email me',url:'',mode:'email',style:'solid',icon:'arrow',visible:true};
-  u.backTop ??= {label:'Back to top ↑',url:'#home',mode:'link',visible:true};
+  u.backTop ??= {label:'Back to top',url:'#home',mode:'link',icon:'up',visible:true};
+  if(u.backTop.label==='Back to top ↑') u.backTop.label='Back to top';
+  u.backTop.icon ??= 'up';
   u.dock ??= {visible:true,title:'Speak to me',subtitle:'Email or request a call',ariaLabel:'Quick contact',actions:[
     {label:'Contact',ariaLabel:'Contact by email',url:'',mode:'email',style:'primary',icon:'email',visible:true},
     {label:'Request a call',ariaLabel:'Request a call by email',url:'',mode:'call',style:'outline',icon:'calendar',visible:true}
   ]};
   u.detailLinkLabel ??= 'View details';
+  u.detailLinkIcon ??= 'arrow'; u.projectLinkIcon ??= 'arrow';
   u.projectLinkLabel ??= 'GitHub';
   return d;
 }

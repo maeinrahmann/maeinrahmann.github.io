@@ -17,7 +17,19 @@ export function safeHref(value) {
   if(/^mailto:[^<>\s]+$/i.test(value)||/^tel:[+0-9().-]{3,30}$/i.test(value)) return value;
   return safeUrl(value,{asset:true});
 }
-const arrow = '<span class="arrow" aria-hidden="true">↗</span>';
+// Lucide arrow paths rendered inline, without a client library.
+const arrowPaths = {
+  arrow:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  down:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  up:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  right:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  left:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  external:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+};
+const arrowIcon = (name='arrow') => Object.hasOwn(arrowPaths,name)
+  ? '<svg class="arrow icon-'+name+'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+arrowPaths[name]+'</svg>' : '';
+const choice = (value, options, fallback) => options.includes(value) ? value : fallback;
+const bounded = (value,min,max,fallback) => /^\d+$/.test(String(value)) ? Math.max(min,Math.min(max,Number(value))) : fallback;
 const drawings = {
   shipping:'<path d="M20 105h200l-30 35H50z M55 105V65h45v40 M105 105V65h45v40 M155 105V65h45v40 M10 155q25 -15 50 0t50 0t50 0t50 0"/>',
   social:'<rect x="55" y="15" width="130" height="150" rx="18"/><path d="M75 110l30 -30 25 15 35 -45 M75 135h90 M105 30h30"/>',
@@ -25,17 +37,18 @@ const drawings = {
 };
 const svg = art => drawings[art] ? '<div class="art '+art+'"><svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+drawings[art]+'</svg></div>' : '';
 const glyph = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(name==='email'?'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v5M17 2v5M3 9h18m-13 5 3 3 5-5"/>')+'</svg>';
+const actionIcon = name => name==='email'||name==='calendar'?glyph(name):arrowIcon(name);
 const entries = section => Array.isArray(section.entries) ? section.entries.filter(x=>x.visible!==false) : [];
 const tags = a => a?.length ? '<div class="tags">'+a.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>' : '';
 const links = a => (a||[]).filter(x=>x.visible!==false&&safeHref(x.url));
-const outside = (link,cl='') => '<a class="'+cl+'" href="'+esc(safeHref(link.url))+'"'+(safeUrl(link.url)?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' '+arrow+'</a>';
+const outside = (link,cl='') => '<a class="'+cl+'" href="'+esc(safeHref(link.url))+'"'+(safeUrl(link.url)?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(link.label)+' '+arrowIcon(link.icon)+'</a>';
 function renderSection(section, p, c, u, assetUrl){
   const list = entries(section);
   const extras = x => {
     const im=assetUrl(x.image), link=safeHref(x.url), gh=safeHref(x.githubUrl);
     return (im?'<img class="entry-image" src="'+esc(im)+'" alt="'+esc(x.imageAlt||x.title)+'" loading="lazy" decoding="async">':'')+
-      tags(x.tags)+(link?'<p><a class="entry-link" href="'+esc(link.startsWith('assets/')?assetUrl(link):link)+'">'+esc(x.linkLabel||u.detailLinkLabel)+' ↗</a></p>':'')+
-      (gh?'<p><a class="entry-link" href="'+esc(gh)+'">'+esc(x.githubLabel||u.projectLinkLabel)+' ↗</a></p>':'');
+      tags(x.tags)+(link?'<p><a class="entry-link" href="'+esc(link.startsWith('assets/')?assetUrl(link):link)+'">'+esc(x.linkLabel||u.detailLinkLabel)+' '+arrowIcon(x.linkIcon??u.detailLinkIcon)+'</a></p>':'')+
+      (gh?'<p><a class="entry-link" href="'+esc(gh)+'">'+esc(x.githubLabel||u.projectLinkLabel)+' '+arrowIcon(x.githubIcon??u.projectLinkIcon)+'</a></p>':'');
   };
 
   const block = '<div class="section-head"><div class="eyebrow">'+esc(section.label||section.navLabel)+'</div><h2>'+lines(section.heading)+'</h2></div>';
@@ -50,7 +63,7 @@ function renderSection(section, p, c, u, assetUrl){
     inner=(section.description?'<p class="section-note">'+lines(section.description)+'</p>':'')+'<div class="grid">'+list.map(x=>{
       if(x.art==='approach'&&!x.image) return '<article class="card approach"><div class="eyebrow">'+esc(x.subtitle)+'</div><h3>'+lines(x.title)+'</h3><p>'+lines(x.description)+'</p></article>';
       const im = assetUrl(x.image), link=safeHref(x.url), gh=safeHref(x.githubUrl);
-      return '<article class="card">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.imageAlt||x.title)+'" loading="lazy" decoding="async">':svg(x.art))+'<div class="content">'+(x.subtitle?'<div class="meta">'+esc(x.subtitle)+'</div>':'')+'<h3>'+esc(x.title)+'</h3><p>'+lines(x.description)+'</p>'+tags(x.tags)+(link?'<p><a href="'+esc(link.startsWith('assets/')?assetUrl(link):link)+'" rel="noopener">'+esc(x.linkLabel||u.detailLinkLabel)+' ↗</a></p>':'')+(gh?'<p><a href="'+esc(gh)+'" rel="noopener">'+esc(x.githubLabel||u.projectLinkLabel)+' ↗</a></p>':'')+'</div></article>';
+      return '<article class="card">'+(im?'<img src="'+esc(im)+'" alt="'+esc(x.imageAlt||x.title)+'" loading="lazy" decoding="async">':svg(x.art))+'<div class="content">'+(x.subtitle?'<div class="meta">'+esc(x.subtitle)+'</div>':'')+'<h3>'+esc(x.title)+'</h3><p>'+lines(x.description)+'</p>'+tags(x.tags)+(link?'<p><a href="'+esc(link.startsWith('assets/')?assetUrl(link):link)+'" rel="noopener">'+esc(x.linkLabel||u.detailLinkLabel)+' '+arrowIcon(x.linkIcon??u.detailLinkIcon)+'</a></p>':'')+(gh?'<p><a href="'+esc(gh)+'" rel="noopener">'+esc(x.githubLabel||u.projectLinkLabel)+' '+arrowIcon(x.githubIcon??u.projectLinkIcon)+'</a></p>':'')+'</div></article>';
     }).join('')+'</div>'+tags(section.tags);
   }
   return '<section id="'+safeId(section.id)+'" class="'+(section.id==='education'?'education':'')+'">'+block+inner+'</section>';
@@ -84,19 +97,34 @@ export function renderPortfolio(data, opts={}){
   const action = (a, classes='btn') => {
     const href=actionHref(a); if(!href||!a.label) return '';
     const src=href.startsWith('assets/')?assetUrl(href):href;
-    return '<a class="'+classes+(a.style==='outline'?' outline':'')+'" href="'+esc(src)+'">'+esc(a.label)+(a.icon==='down'?' <span class="arrow" aria-hidden="true">↓</span>':a.icon==='none'?'':a.icon==='email'||a.icon==='calendar'?' '+glyph(a.icon):' '+arrow)+'</a>';
+    return '<a class="'+classes+(a.style==='outline'?' outline':'')+'" href="'+esc(src)+'">'+esc(a.label)+' '+actionIcon(a.icon)+'</a>';
   };
   const navContact=actionHref(u.navContact), back=actionHref(u.backTop);
   const dock = u.dock?.visible!==false?(u.dock.actions||[]).filter(a=>actionHref(a)&&a.label):[];
   const favicon=assetUrl(s.favicon)||assetUrl('assets/favicon.svg');
   const brandImage=assetUrl(p.brandImage);
+  const portrait=p.showHeroPortrait!==false && assetUrl(p.heroPortrait||p.portrait);
+  const hasProfile=Boolean(portrait || p.showIdentity!==false);
+  const position=choice(p.heroPortraitPosition,['left','right'],'right');
+  const alignment=choice(p.heroCopyAlignment,['left','center','right'],'left');
+  const shape=choice(p.heroPortraitShape,['circle','rounded','square'],'circle');
+  const size=bounded(p.heroPortraitSize,180,440,360);
+  const crop=bounded(p.heroPortraitCrop,0,100,30);
+  const heroMarkup = p.showHero===false ? '' :
+    '<header class="hero position-'+position+' align-'+alignment+(hasProfile?'':' without-profile')+'" style="--portrait-size:'+size+'px;--portrait-crop:'+crop+'%">'+
+    '<div class="hero-copy">'+(p.showRole!==false && p.role?'<div class="pill"><span class="dot" aria-hidden="true"></span>'+esc(p.role)+'</div>':'')+
+    '<h1>'+esc(headline[0]||p.name)+(second?'<span>'+secondFormatted+'</span>':'')+'</h1>'+
+    '<p class="hero-description">'+esc(p.introduction)+'</p><div class="hero-actions">'+(u.heroActions||[]).map(a=>action(a)).join('')+'</div></div>'+
+    (hasProfile?'<div class="hero-profile">'+(portrait?'<img class="hero-portrait shape-'+shape+'" src="'+esc(portrait)+'" alt="'+esc(p.heroPortraitAlt||p.portraitAlt)+'" width="760" height="950" fetchpriority="high" decoding="async">':'')+
+      (p.showIdentity!==false?'<div class="hero-profile-caption"><strong>'+esc(p.name)+'</strong><p>'+esc([p.location,p.educationSummary].filter(Boolean).join(' · '))+'</p></div>':'')+'</div>':'')+'</header>';
+
 
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(s.title)+'</title><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#f8f8f6"><meta name="portfolio-admin" content="'+esc(admin)+'">'+(/^[a-f0-9]{40}$/.test(opts.revision||'')?'<meta name="portfolio-revision" content="'+opts.revision+'">':'')+''+(canonical?'<link rel="canonical" href="'+esc(canonical)+'"><meta property="og:url" content="'+esc(canonical)+'">':'')+'<meta property="og:type" content="website"><meta property="og:title" content="'+esc(s.title)+'"><meta property="og:description" content="'+esc(s.description)+'">'+(socialImage?'<meta property="og:image" content="'+esc(socialImage)+'">':'')+'<link rel="icon" href="'+esc(favicon)+'"><style>'+css+'</style></head><body><a class="skip" href="#home">'+esc(u.skipLabel)+'</a>'+
   (u.showNavigation!==false?'<nav class="nav" aria-label="'+esc(u.navigationLabel)+'"><a class="brand" href="'+esc(safeHref(u.brandUrl)||'#home')+'" aria-label="'+esc(p.shortName)+' home">'+(brandImage?'<img class="brand-image" width="36" height="36" src="'+esc(brandImage)+'" alt="">':'')+esc(p.brand)+'<span>'+esc(u.brandAccent)+'</span></a><button class="menu-toggle" type="button" data-close-label="'+esc(u.menuCloseLabel)+'" data-open-label="'+esc(u.menuOpenLabel)+'" aria-label="'+esc(u.menuOpenLabel)+'" aria-expanded="false" aria-controls="navlinks">☰</button><div class="navlinks" id="navlinks">'+sections.filter(x=>x.navVisible!==false).map(x=>'<a href="#'+safeId(x.id)+'">'+esc(x.navLabel)+'</a>').join('')+(navContact?'<a class="mobile-contact" href="'+esc(navContact)+'">'+esc(u.navContact.label)+'</a>':'')+'</div>'+action(u.navButton)+'</nav>':'')+
-  '<main id="home">'+(p.showHero!==false?'<header class="hero">'+(p.showRole!==false&&p.role?'<div class="pill"><span class="dot" aria-hidden="true"></span>'+esc(p.role)+'</div>':'')+'<h1>'+esc(headline[0]||p.name)+(second?'<span>'+secondFormatted+'</span>':'')+'</h1><p class="hero-description">'+esc(p.introduction)+'</p><div class="hero-actions">'+(u.heroActions||[]).map(a=>action(a)).join('')+'</div>'+(p.showIdentity!==false?'<div class="intro">'+(assetUrl(p.avatar)?'<img src="'+esc(assetUrl(p.avatar))+'" alt="'+esc(p.avatarAlt)+'" width="44" height="44">':'')+'<div><strong>'+esc(p.name)+'</strong>'+esc([p.location,p.educationSummary].filter(Boolean).join(' · '))+'</div></div>':'')+'</header>':'')+
+  '<main id="home">'+heroMarkup+
   (p.showFocusAreas!==false&&(p.focusAreas||[]).length?'<div class="focus-strip" aria-label="Areas of focus">'+p.focusAreas.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+
   sections.map(x=>renderSection(x,p,c,u,assetUrl)).join('')+'</main>'+
-  (c.visible!==false?'<footer class="footer" id="contact"><div class="eyebrow">'+esc(c.label)+'</div><h2><span>'+esc(c.heading)+'</span><br>'+esc(c.subheading)+'</h2><p>'+esc(c.description)+'</p><div class="footlinks">'+action(u.footerEmail)+contactLinks.map(x=>outside(x,'btn outline')).join('')+'</div>'+(mail&&c.showEmail!==false?'<a class="email-text" href="'+esc(mail)+'">'+esc(c.email)+'</a>':'')+'<div class="bottom"><span>'+esc(s.copyright)+'</span>'+(back?'<a href="'+esc(back)+'">'+esc(u.backTop.label)+'</a>':'')+'</div></footer>':'')+
-  (dock.length?'<aside class="contact-dock" aria-label="'+esc(u.dock.ariaLabel)+'"><div class="dock-title"><strong>'+esc(u.dock.title)+'</strong><small>'+esc(u.dock.subtitle)+'</small></div>'+dock.map(a=>'<a class="dock-action'+(a.style==='primary'?' primary':'')+'" aria-label="'+esc(a.ariaLabel||a.label)+'" href="'+esc(actionHref(a))+'">'+(a.icon==='none'?'':a.icon==='arrow'?arrow:a.icon==='down'?'<span aria-hidden="true">↓</span>':glyph(a.icon==='calendar'?'calendar':'email'))+'<span class="dock-label">'+esc(a.label)+'</span></a>').join('')+'</aside>':'')+
+  (c.visible!==false?'<footer class="footer" id="contact"><div class="eyebrow">'+esc(c.label)+'</div><h2><span>'+esc(c.heading)+'</span><br>'+esc(c.subheading)+'</h2><p>'+esc(c.description)+'</p><div class="footlinks">'+action(u.footerEmail)+contactLinks.map(x=>outside(x,'btn outline')).join('')+'</div>'+(mail&&c.showEmail!==false?'<a class="email-text" href="'+esc(mail)+'">'+esc(c.email)+'</a>':'')+'<div class="bottom"><span>'+esc(s.copyright)+'</span>'+(back?'<a href="'+esc(back)+'">'+esc(u.backTop.label)+' '+actionIcon(u.backTop.icon)+'</a>':'')+'</div></footer>':'')+
+  (dock.length?'<aside class="contact-dock" aria-label="'+esc(u.dock.ariaLabel)+'"><div class="dock-title"><strong>'+esc(u.dock.title)+'</strong><small>'+esc(u.dock.subtitle)+'</small></div>'+dock.map(a=>'<a class="dock-action'+(a.style==='primary'?' primary':'')+'" aria-label="'+esc(a.ariaLabel||a.label)+'" href="'+esc(actionHref(a))+'">' +actionIcon(a.icon??'email')+'<span class="dock-label">'+esc(a.label)+'</span></a>').join('')+'</aside>':'')+
   '<script>'+js+'</script></body></html>';
 }

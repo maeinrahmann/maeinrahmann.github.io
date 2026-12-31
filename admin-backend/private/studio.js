@@ -70,7 +70,7 @@ function renderField(f,obj){
       if(i===arr.length-1&&arr.length===1)details.open=true;
       const body=el('div','entry-body');const tools=el('div','entry-tools');
       const move=delta=>{const next=i+delta;if(next<0||next>=arr.length)return;[arr[i],arr[next]]=[arr[next],arr[i]];edited();renderEditor();};
-      const up=button('↑ Up',()=>move(-1));up.disabled=i===0;const down=button('↓ Down',()=>move(1));down.disabled=i===arr.length-1;
+      const up=button('Up',()=>move(-1));up.disabled=i===0;const down=button('Down',()=>move(1));down.disabled=i===arr.length-1;
       tools.append(up,down,button('Duplicate',()=>{if(arr.length>=(f.max||30))return;const copy=structuredClone(item);if(f.itemLabel==='Section')copy.id=item.id+'-'+Date.now().toString(36);arr.splice(i+1,0,copy);edited();renderEditor();}),button('Remove',()=>{if(confirm('Remove this '+(f.itemLabel||'item').toLowerCase()+' from the draft?')){arr.splice(i,1);edited();renderEditor();}},'quiet danger'));
       body.append(tools);f.fields.forEach(x=>body.append(renderField(x,item)));body.addEventListener('input',()=>summary.textContent=title());details.append(body);list.append(details);
     });wrap.append(list);return wrap;
