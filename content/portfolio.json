@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "site": {"title":"Portfolio","description":"Portfolio in preparation.","canonicalUrl":"https://maeinrahmann.github.io/","adminUrl":"","copyright":""},
+  "profile": {"name":"Portfolio","shortName":"Portfolio","brand":"portfolio","role":"Personal portfolio","headline":["Portfolio","in preparation."],"introduction":"The website is being prepared.","location":"","educationSummary":"","portrait":"","avatar":"","resumeUrl":"","focusAreas":[]},
+  "sections": [],
+  "contact":{"label":"Contact","heading":"Contact","subheading":"","description":"","email":"","links":[]}
+}
