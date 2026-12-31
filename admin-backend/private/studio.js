@@ -195,7 +195,7 @@ function renderEditor(){
   if(groups[active]&&c.fields[0]?.type==='group'){renderGrouped(root,c.fields[0],data,groups[active]);return;}
   c.fields.forEach(f=>{if(f.type==='group')root.append(fieldGroup(f,data,true));else{const g=el('div','form-group');const body=el('div','group-body');body.append(renderField(f,data));g.append(body);root.append(g);}});
 }
-function buildNav(){const nav=$('categories');nav.replaceChildren();const selectCategory=c=>{active=c.id;renderEditor();window.scrollTo({top:0,behavior:'auto'});};
+function buildNav(){const nav=$('categories');nav.replaceChildren();const selectCategory=c=>{active=c.id;renderEditor();if(phoneScreen.matches){mobileSidebarVisible=false;applyLayout();$('sectionTitle').setAttribute('tabindex','-1');$('sectionTitle').focus({preventScroll:true});}window.scrollTo({top:0,behavior:'auto'});};
   for(const c of [...categories,{id:'drafts',label:'Drafts & Backup'},{id:'analytics',label:'Analytics'}]){
     if(c.id==='settings')nav.append(el('span','nav-divider','Manage'));
     const b=button(categoryLabels[c.id]||c.label,()=>selectCategory(c),'nav-item');b.dataset.category=c.id;nav.append(b);
@@ -240,14 +240,59 @@ async function pollDeployment(commit){
   if(!dirty)status('Commit saved — check Pages status','saved');
 }
 $('signout').addEventListener('click',async()=>{if(!csrf){location.reload();return;}try{await api('/api/logout',{method:'POST',body:'{}'});location.replace('/');}catch(e){alert(e.message);}});
-function closePreview(){const pane=$('previewPane');pane.classList.remove('full');pane.removeAttribute('role');pane.removeAttribute('aria-modal');document.querySelector('.topbar').inert=false;document.querySelector('.sidebar').inert=false;document.querySelector('.editor').inert=false;document.body.classList.remove('preview-open');$('previewOpen').setAttribute('aria-expanded','false');$('previewOpen').focus();}
-$('previewOpen').setAttribute('aria-expanded','false');$('previewOpen').addEventListener('click',()=>{const pane=$('previewPane');pane.classList.add('full');pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','Website preview');document.querySelector('.topbar').inert=true;document.querySelector('.sidebar').inert=true;document.querySelector('.editor').inert=true;document.body.classList.add('preview-open');$('previewOpen').setAttribute('aria-expanded','true');$('closePreview').focus();updatePreview();});
+// Keep layout preferences separate from content drafts and publishing.
+const LAYOUT='portfolio-studio-layout-v1',wideScreen=window.matchMedia('(min-width: 1024px)'),phoneScreen=window.matchMedia('(max-width: 660px)');
+const layoutPrefs=get(LAYOUT)||{};
+let sidebarVisible=layoutPrefs.sidebar!==false,mobileSidebarVisible=false,dockedPreviewVisible=layoutPrefs.preview!==false,fullPreviewVisible=false;
+const workspace=document.querySelector('.workspace'),pane=$('previewPane'),topbar=document.querySelector('.topbar'),editor=document.querySelector('.editor'),sidebar=$('studioSidebar');
+function saveLayout(){try{localStorage.setItem(LAYOUT,JSON.stringify({sidebar:sidebarVisible,preview:dockedPreviewVisible}));}catch{}}
+function applyLayout(){
+  const showSidebar=phoneScreen.matches?mobileSidebarVisible:sidebarVisible;
+  const docked=wideScreen.matches&&dockedPreviewVisible;
+  const showPreview=docked||fullPreviewVisible;
+  workspace.classList.toggle('sidebar-collapsed',!showSidebar);
+  workspace.classList.toggle('preview-docked',docked);
+  $('sidebarToggle').setAttribute('aria-expanded',String(showSidebar));
+  $('sidebarToggle').setAttribute('aria-label',showSidebar?'Hide navigation':'Show navigation');
+  $('sidebarToggle').title=showSidebar?'Hide navigation':'Show navigation';
+  $('previewOpen').setAttribute('aria-expanded',String(showPreview));
+  $('previewToggleLabel').textContent=showPreview?'Hide preview':'Show preview';
+  pane.classList.toggle('full',fullPreviewVisible);
+  topbar.inert=fullPreviewVisible;editor.inert=fullPreviewVisible;sidebar.inert=fullPreviewVisible;
+  document.body.classList.toggle('preview-open',fullPreviewVisible);
+  if(fullPreviewVisible){pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','Website preview');}
+  else{pane.removeAttribute('role');pane.removeAttribute('aria-modal');pane.setAttribute('aria-label','Website preview');}
+  $('closePreview').textContent=fullPreviewVisible?(docked?'Exit full screen':'Close'):'Hide';
+  $('closePreview').setAttribute('aria-label',fullPreviewVisible?(docked?'Exit full screen':'Close preview'):'Hide preview');
+  requestAnimationFrame(resizePreview);
+}
+function toggleSidebar(){
+  if(phoneScreen.matches)mobileSidebarVisible=!mobileSidebarVisible;
+  else{sidebarVisible=!sidebarVisible;saveLayout();}
+  applyLayout();
+}
+function openFullPreview(){fullPreviewVisible=true;applyLayout();$('closePreview').focus();updatePreview();}
+function closePreview(){
+  if(fullPreviewVisible){
+    fullPreviewVisible=false;applyLayout();
+    (wideScreen.matches&&dockedPreviewVisible?$('expandPreview'):$('previewOpen')).focus();
+  }else{
+    dockedPreviewVisible=false;saveLayout();applyLayout();$('previewOpen').focus();
+  }
+}
+$('sidebarToggle').addEventListener('click',toggleSidebar);
+$('previewOpen').addEventListener('click',()=>{
+  if(!wideScreen.matches){openFullPreview();return;}
+  dockedPreviewVisible=!dockedPreviewVisible;saveLayout();applyLayout();if(dockedPreviewVisible)updatePreview();
+});
+$('expandPreview').addEventListener('click',openFullPreview);
 $('closePreview').addEventListener('click',closePreview);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('previewPane').classList.contains('full'))closePreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullPreviewVisible){e.preventDefault();closePreview();}});
+wideScreen.addEventListener('change',applyLayout);phoneScreen.addEventListener('change',applyLayout);
 $('refreshPreview').addEventListener('click',updatePreview);
-function resizePreview(){const wrap=$('frameWrap');const w=wrap.clientWidth;if(w>0)wrap.style.setProperty('--desktop-scale',String(Math.min(1,(w-30)/1100)));}
+function resizePreview(){const wrap=$('frameWrap');const w=wrap.clientWidth;if(w>0)wrap.style.setProperty('--desktop-scale',String(Math.max(.05,Math.min(1,(w-30)/1100))));}
 new ResizeObserver(resizePreview).observe($('frameWrap'));
 function mode(m){previewMode=m;$('frameWrap').className='frame-wrap '+m;for(const key of ['desktop','mobile']){const b=$(key+'View');b.classList.toggle('selected',m===key);b.setAttribute('aria-pressed',String(m===key));}resizePreview();}
 $('desktopView').addEventListener('click',()=>mode('desktop'));$('mobileView').addEventListener('click',()=>mode('mobile'));
-mode('desktop');load();
+mode('desktop');applyLayout();load();
 })();
