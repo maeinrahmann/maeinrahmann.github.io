@@ -68,6 +68,49 @@ function renderSection(section, p, c, u, assetUrl){
   }
   return '<section id="'+safeId(section.id)+'" class="'+(section.id==='education'?'education':'')+'">'+block+inner+'</section>';
 }
+
+// JSON-LD must be valid JSON without allowing any data to close the script element.
+const scriptJson = value => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+function searchMetadata(s,p,c,sections,canonical,socialImage,opts){
+  // Studio previews are never search landing pages or verification documents.
+  if(opts.inlineAsset) return '<meta name="robots" content="noindex,nofollow">';
+  const verification = /^[A-Za-z0-9_-]{1,256}$/.test(s.googleSiteVerification||'')
+    ? '<meta name="google-site-verification" content="'+esc(s.googleSiteVerification)+'">' : '';
+  const meta = '<meta name="robots" content="index,follow,max-image-preview:large">'+verification+
+    '<meta property="og:site_name" content="'+esc(p.shortName||p.name)+'">'+
+    '<meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(s.title)+'"><meta name="twitter:description" content="'+esc(s.description)+'">'+
+    (socialImage?'<meta name="twitter:image" content="'+esc(socialImage)+'">':'');
+  if(!canonical) return meta;
+  const name=(s.searchName||p.shortName||p.name||'').trim();
+  if(!name) return meta;
+  const aliases=[...new Set((s.alternateNames||[]).map(x=>x.trim()).filter(x=>x&&x.toLowerCase()!==name.toLowerCase()))];
+  const about=sections.find(x=>x.type==='about');
+  const profilePhoto=p.showHero!==false&&p.showHeroPortrait!==false
+    ? safeUrl(p.heroPortrait||p.portrait,{asset:true}) : about?safeUrl(p.portrait,{asset:true}):'';
+  // Only link actual, visible profile URLs, never private contact details.
+  const sameAs=[...new Set(links(c.links).filter(x=>c.visible!==false||(about&&x.label===c.aboutLink))
+    .map(x=>safeUrl(x.url)).filter(Boolean).filter(x=>{
+      const u=new URL(x);
+      return (['linkedin.com','www.linkedin.com'].includes(u.hostname)&&/^\/in\/[^/]+\/?$/.test(u.pathname))
+        || (u.hostname==='github.com'&&/^\/[^/]+\/?$/.test(u.pathname));
+    }))];
+  const id=canonical+'#person';
+  const siteId=canonical+'#website';
+  const person={'@type':'Person','@id':id,name,url:canonical,
+    ...(aliases.length?{alternateName:aliases}:{}),
+    ...(s.description?{description:s.description}:{}),
+    ...(p.showHero!==false&&p.showRole!==false&&p.role?{jobTitle:p.role}:{}),
+    ...(s.searchEmployer?.trim()?{worksFor:{'@type':'Organization',name:s.searchEmployer.trim()}}:{}),
+    ...(profilePhoto?{image:new URL(profilePhoto,canonical).href}:{}),
+    ...(sameAs.length?{sameAs}:{})};
+  const graph=[
+    {'@type':'WebSite','@id':siteId,url:canonical,name:p.shortName||name},
+    {'@type':'ProfilePage','@id':canonical+'#profile',url:canonical,name:s.title,description:s.description,isPartOf:{'@id':siteId},mainEntity:{'@id':id}},
+    person
+  ];
+  return meta+'<script type="application/ld+json">'+scriptJson({'@context':'https://schema.org','@graph':graph})+'</script>';
+}
+
 export function renderPortfolio(data, opts={}){
   data=upgradePortfolio(data);
   const {site:s,profile:p,contact:c,ui:u}=data;
@@ -119,7 +162,7 @@ export function renderPortfolio(data, opts={}){
       (p.showIdentity!==false?'<div class="hero-profile-caption"><strong>'+esc(p.name)+'</strong><p>'+esc([p.location,p.educationSummary].filter(Boolean).join(' · '))+'</p></div>':'')+'</div>':'')+'</header>';
 
 
-  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(s.title)+'</title><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#f8f8f6"><meta name="portfolio-admin" content="'+esc(admin)+'">'+(/^[a-f0-9]{40}$/.test(opts.revision||'')?'<meta name="portfolio-revision" content="'+opts.revision+'">':'')+''+(canonical?'<link rel="canonical" href="'+esc(canonical)+'"><meta property="og:url" content="'+esc(canonical)+'">':'')+'<meta property="og:type" content="website"><meta property="og:title" content="'+esc(s.title)+'"><meta property="og:description" content="'+esc(s.description)+'">'+(socialImage?'<meta property="og:image" content="'+esc(socialImage)+'">':'')+'<link rel="icon" href="'+esc(favicon)+'"><style>'+css+'</style></head><body><a class="skip" href="#home">'+esc(u.skipLabel)+'</a>'+
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(s.title)+'</title><meta name="description" content="'+esc(s.description)+'"><meta name="theme-color" content="#f8f8f6"><meta name="portfolio-admin" content="'+esc(admin)+'">'+(/^[a-f0-9]{40}$/.test(opts.revision||'')?'<meta name="portfolio-revision" content="'+opts.revision+'">':'')+''+(canonical?'<link rel="canonical" href="'+esc(canonical)+'"><meta property="og:url" content="'+esc(canonical)+'">':'')+'<meta property="og:type" content="website"><meta property="og:title" content="'+esc(s.title)+'"><meta property="og:description" content="'+esc(s.description)+'">'+(socialImage?'<meta property="og:image" content="'+esc(socialImage)+'">':'')+searchMetadata(s,p,c,sections,canonical,socialImage,opts)+'<link rel="icon" href="'+esc(favicon)+'"><style>'+css+'</style></head><body><a class="skip" href="#home">'+esc(u.skipLabel)+'</a>'+
   (u.showNavigation!==false?'<nav class="nav" aria-label="'+esc(u.navigationLabel)+'"><a class="brand" href="'+esc(safeHref(u.brandUrl)||'#home')+'" aria-label="'+esc(p.shortName)+' home">'+(brandImage?'<img class="brand-image" width="36" height="36" src="'+esc(brandImage)+'" alt="">':'')+esc(p.brand)+'<span>'+esc(u.brandAccent)+'</span></a><button class="menu-toggle" type="button" data-close-label="'+esc(u.menuCloseLabel)+'" data-open-label="'+esc(u.menuOpenLabel)+'" aria-label="'+esc(u.menuOpenLabel)+'" aria-expanded="false" aria-controls="navlinks">☰</button><div class="navlinks" id="navlinks">'+sections.filter(x=>x.navVisible!==false).map(x=>'<a href="#'+safeId(x.id)+'">'+esc(x.navLabel)+'</a>').join('')+(navContact?'<a class="mobile-contact" href="'+esc(navContact)+'">'+esc(u.navContact.label)+'</a>':'')+'</div>'+action(u.navButton)+'</nav>':'')+
   '<main id="home">'+heroMarkup+
   (p.showFocusAreas!==false&&(p.focusAreas||[]).length?'<div class="focus-strip" aria-label="Areas of focus">'+p.focusAreas.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+

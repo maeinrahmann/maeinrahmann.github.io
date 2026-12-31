@@ -12,6 +12,8 @@ export function upgradePortfolio(input){
   p.heroPortraitPosition ??= 'right'; p.heroPortraitCrop ??= '30'; p.heroCopyAlignment ??= 'left';
   s.favicon ??= 'assets/favicon.svg';
   s.socialImage ??= p.portrait||'';
+  s.searchName ??= ''; s.alternateNames ??= []; s.searchEmployer ??= '';
+  s.googleSiteVerification ??= '';
   c.showEmail ??= true;
   c.visible ??= true;
   c.aboutLink ??= 'LinkedIn';

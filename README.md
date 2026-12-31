@@ -90,3 +90,9 @@ The OAuth application uses GitHub OAuth authorization-code flow with state and S
 ### Tests
 
 `npm test` runs renderer and security/HTTP-handler tests, including authorization gates, state/PKCE, rejected wrong-owner identity, session expiry, invalid origins and payloads, and stale-commit handling. `npm run build` builds the public site. `npm run build:studio` prepares the Vercel static output. Unit/integration tests use mocked GitHub requests; real Vercel deployment, OAuth and production publishing must be tested during setup.
+
+## Search discoverability
+
+The static build publishes a canonical homepage, robots.txt and sitemap.xml. The renderer emits ProfilePage/Person and WebSite structured data, social metadata and public profile links. Site Settings in Portfolio Studio exposes the full public name, alternate public names, current employer, title, description and optional Google Search Console verification token. Keep these values accurate and consistent with the visible biography and experience; remove or update employer details when employment changes. Private Studio responses and draft previews remain noindex.
+
+To verify ownership in Google Search Console, add the URL-prefix property `https://maeinrahmann.github.io/`, choose HTML tag verification, copy only the token in the tag’s `content` attribute into Site Settings, publish, wait for Pages to deploy, then verify. Submit `sitemap.xml` and request indexing of the homepage via URL Inspection. Keep the verification token published after verification. Indexing and ranking are controlled by Google and are not guaranteed.

@@ -1,16 +1,22 @@
 {
   "schemaVersion": 1,
   "site": {
-    "title": "Maein Rahman — Business & Operations",
-    "description": "Mohammad Maein Rahman — business professional working across logistics, client relationships and everyday operations in Bangladesh.",
+    "title": "Maein Rahman | Executive at INTASL",
+    "description": "Mohammad Maein Rahman (Md Maein Rahman), Executive in Operations & Services at INTASL in Bangladesh. Explore his experience in logistics and client relations.",
     "canonicalUrl": "https://maeinrahmann.github.io/",
     "adminUrl": "https://maeinrahman.vercel.app",
     "copyright": "© 2026 Mohammad Maein Rahman",
     "favicon": "assets/favicon.svg",
-    "socialImage": "assets/portrait.webp"
+    "socialImage": "assets/portrait.webp",
+    "searchName": "Mohammad Maein Rahman",
+    "alternateNames": [
+      "Maein Rahman",
+      "Md Maein Rahman"
+    ],
+    "searchEmployer": "INTASL"
   },
   "profile": {
-    "name": "Mohammad Maein Rahman",
+    "name": "Mohammad Maein",
     "shortName": "Maein Rahman",
     "brand": "maein",
     "role": "Executive · Operations & Services",
@@ -18,7 +24,7 @@
       "Making business",
       "move forward."
     ],
-    "introduction": "I'm Mohammad Maein Rahman, a business professional working across logistics, client relationships and everyday operations.",
+    "introduction": "I'm Mohammad Maein Rahman, an Executive in Operations & Services at INTASL, working across logistics, client relationships and everyday operations.",
     "location": "Dhaka, Bangladesh",
     "educationSummary": "BBA student",
     "portrait": "assets/portrait.webp",
@@ -138,7 +144,7 @@
       "visible": true,
       "bioHeading": "Business-minded. Always learning.",
       "paragraphs": [
-        "My experience spans shipping and logistics, sales, customer service and social media management. I enjoy building customer relationships and supporting teams in their daily work.",
+        "Also known as Maein Rahman or Md Maein Rahman, my experience spans shipping and logistics, sales, customer service and social media management. I enjoy building customer relationships and supporting teams in their daily work.",
         "I value adaptability, attention to detail and practical problem-solving. Alongside my professional work, I am pursuing a Bachelor of Business Administration."
       ],
       "entries": [

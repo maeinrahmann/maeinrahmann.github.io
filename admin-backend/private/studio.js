@@ -187,6 +187,8 @@ function renderEditor(){
     ],
     settings:[
       ['Search & sharing','Control how your website appears in search and links',['title','description','favicon','socialImage'],true],
+      ['Search identity','Help search engines recognize your name variations and employer',['searchName','alternateNames','searchEmployer'],false],
+      ['Google Search Console','Optional website ownership verification',['googleSiteVerification'],false],
       ['Footer','Update the copyright text',['copyright'],false]
     ]
   };
