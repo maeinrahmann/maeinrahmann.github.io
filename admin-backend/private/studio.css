@@ -27,3 +27,51 @@ body{font-size:15px}.topbar{height:72px;gap:18px}.status-wrap{font-size:13px}.id
 @media(max-width:660px){.topbar{height:auto;min-height:88px;gap:9px;padding:11px 12px}.identity{font-size:14px}.identity small{font-size:11px}.top-actions{gap:4px}.top-actions button{font-size:12px;min-height:36px;padding:8px}.status-wrap{font-size:12px}.workspace{display:block}.sidebar{height:auto;position:static;padding:10px 12px}.nav-divider{display:none}.nav-item{min-height:40px;font-size:13px;padding:8px 11px}.editor{padding:24px 14px 60px}.editor h1{font-size:28px}.editor-head p{font-size:14px}.panel-summary{padding:15px}.group-body,.entry-body{padding:15px;gap:16px}.panel-heading small{font-size:12px}.entry-tools{gap:5px}.preview.full .preview-top,.preview.full .preview-toolbar{padding-inline:12px}}
 
 body.preview-open{overflow:hidden}
+
+/* Independently collapsible navigation and docked live preview. */
+.layout-toggle{gap:7px;flex:none}.layout-toggle svg{flex:none}
+.topbar #sidebarToggle{padding-inline:12px}
+#sidebarToggle[aria-expanded=true],#previewOpen[aria-expanded=true]{border-color:#c8c9c1;background:#f0f0ec;color:var(--ink)}
+.workspace.sidebar-collapsed{grid-template-columns:minmax(0,1fr)}
+.workspace.sidebar-collapsed>.sidebar{display:none}
+.sidebar{min-height:0;overflow:auto}
+.preview-actions{display:flex;align-items:center;gap:4px;flex:none}
+.preview-actions .quiet{min-height:35px;padding:8px}
+.preview .close-preview{display:inline-flex;font-size:13px}
+.preview-top{gap:6px;padding:14px 12px}.preview-top strong{font-size:15px}.preview-top small{font-size:12px}
+.preview.full #expandPreview{display:none}
+.preview.full .preview-top{padding:16px 24px}
+.preview.full .preview-top strong{font-size:18px}
+@media(min-width:1024px){
+  .workspace.preview-docked{grid-template-columns:clamp(176px,17vw,230px) minmax(0,1fr) minmax(340px,38%)}
+  .workspace.sidebar-collapsed.preview-docked{grid-template-columns:minmax(0,1fr) minmax(340px,43%)}
+  .workspace.preview-docked .editor{max-width:none;padding:30px clamp(16px,2vw,30px) 80px}
+  .workspace.preview-docked>.preview:not(.full){display:flex;position:sticky;top:72px;height:calc(100dvh - 72px);min-width:0}
+  .workspace.preview-docked>.preview:not(.full) .frame-wrap.desktop iframe{left:50%;transform:translateX(-50%) scale(var(--desktop-scale));transform-origin:top center}
+  .workspace.preview-docked .group-body{padding:17px}
+  .workspace.preview-docked .entry-body{padding:15px}
+  .workspace.preview-docked .asset-row>*{max-width:100%}
+}
+@media(max-width:1023px){
+  .topbar{gap:9px}
+  .topbar .identity{margin-right:auto}
+  .topbar .live{display:none}
+  .topbar #sidebarToggle{padding-inline:9px}
+  .layout-toggle span{font-size:13px}
+}
+@media(max-width:660px){
+  .topbar{align-items:center;justify-content:flex-start;gap:7px}
+  .identity{flex:1;min-width:0}.identity .logo{width:32px;height:32px;font-size:22px}
+  .identity small{display:none}
+  .topbar #sidebarToggle{min-height:36px;padding:7px}
+  #sidebarToggle span{display:none}
+  .top-actions{order:2;flex:1 0 100%;justify-content:space-between}
+  .top-actions #previewOpen{gap:5px}
+  .top-actions button{font-size:13px}
+  .status-wrap{order:3}
+  .workspace.sidebar-collapsed{display:block}
+  .sidebar{position:static;height:auto}
+  .sidebar nav{display:flex;flex-wrap:wrap;overflow:visible}
+  .nav-item{flex:1 0 42%;min-width:0;white-space:normal}
+  .preview.full .preview-top{padding:14px 12px}
+}
